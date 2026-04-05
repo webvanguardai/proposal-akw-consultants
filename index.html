@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Vanguard — Proposal for AKW Consultants</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--surface:#111111;--surface-2:#1A1A1A;--copper:#D4956B;--copper-light:#E8B08A;--text:#E5E5E5;--text-muted:#999999;--text-dim:#666666;--white:#FFFFFF;--font-sans:'Inter',sans-serif;--font-serif:'Playfair Display',serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--copper);color:var(--bg)}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+@media(min-width:768px){section{padding:120px 0}}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--white)}
+h2{font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--white);margin-bottom:40px}
+h3{font-size:0.85rem;color:var(--copper);margin-bottom:12px;font-family:var(--font-sans);font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+p{margin-bottom:20px}
+a{color:var(--copper);text-decoration:none;transition:color 0.3s}
+a:hover{color:var(--copper-light)}
+.topbar{padding:24px 0;border-bottom:1px solid #1A1A1A}
+.topbar .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--font-sans);font-weight:700;font-size:0.95rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--white)}
+.logo span{color:var(--copper)}
+.topbar-label{font-size:0.75rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase}
+.hero{padding:100px 0 80px;border-bottom:1px solid #1A1A1A}
+@media(min-width:768px){.hero{padding:140px 0 100px}}
+.hero .eyebrow{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--copper);margin-bottom:24px}
+.hero h1{margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--copper)}
+.hero .subtitle{font-size:1.15rem;color:var(--text-muted);max-width:600px;line-height:1.8}
+.pain-section{border-bottom:1px solid #1A1A1A}
+.pain-grid{display:grid;gap:32px}
+@media(min-width:600px){.pain-grid{grid-template-columns:1fr 1fr;gap:40px}}
+.pain-card{padding:32px;background:var(--surface);border:1px solid #222;border-radius:8px}
+.pain-card .number{font-family:var(--font-serif);font-size:2.5rem;color:var(--copper);opacity:0.4;margin-bottom:8px}
+.pain-card h4{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:12px}
+.pain-card p{font-size:0.95rem;color:var(--text-muted);margin:0;line-height:1.7}
+.demo-section{border-bottom:1px solid #1A1A1A;text-align:center}
+.demo-browser{max-width:800px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid #222;background:var(--surface)}
+.demo-browser-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1A1A1A;border-bottom:1px solid #222}
+.demo-dot{width:10px;height:10px;border-radius:50%;background:#333}
+.demo-dot:first-child{background:#ff5f57}
+.demo-dot:nth-child(2){background:#ffbd2e}
+.demo-dot:nth-child(3){background:#28c840}
+.demo-url{margin-left:12px;font-size:0.75rem;color:var(--text-dim);background:#111;padding:6px 16px;border-radius:4px;flex:1;text-align:left}
+.demo-body{padding:48px 32px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.demo-body p{color:var(--text-muted);font-size:1rem;margin-bottom:24px}
+.btn{display:inline-block;padding:14px 36px;background:var(--copper);color:var(--bg);font-weight:600;font-size:0.9rem;border-radius:6px;letter-spacing:0.03em;transition:all 0.3s}
+.btn:hover{background:var(--copper-light);color:var(--bg)}
+.btn-outline{background:transparent;border:1px solid var(--copper);color:var(--copper)}
+.btn-outline:hover{background:var(--copper);color:var(--bg)}
+.deliverables-section{border-bottom:1px solid #1A1A1A}
+.del-grid{display:grid;gap:24px}
+@media(min-width:600px){.del-grid{grid-template-columns:1fr 1fr}}
+.del-item{display:flex;gap:16px;align-items:flex-start}
+.del-icon{width:36px;height:36px;border-radius:8px;background:var(--surface-2);border:1px solid #222;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--copper);font-size:1rem}
+.del-text h4{font-size:0.95rem;font-weight:600;color:var(--white);margin-bottom:4px}
+.del-text p{font-size:0.88rem;color:var(--text-muted);margin:0}
+.pricing-section{border-bottom:1px solid #1A1A1A}
+.pricing-grid{display:grid;gap:24px}
+@media(min-width:700px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
+.price-card{padding:36px 28px;background:var(--surface);border:1px solid #222;border-radius:10px;position:relative;transition:border-color 0.3s}
+.price-card.featured{border-color:var(--copper)}
+.price-card .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--copper);color:var(--bg);font-size:0.7rem;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:0.08em;text-transform:uppercase}
+.price-card h4{font-family:var(--font-serif);font-size:1.2rem;color:var(--white);margin-bottom:8px}
+.price-card .price{font-size:2rem;font-weight:700;color:var(--copper);margin-bottom:4px}
+.price-card .price span{font-size:0.85rem;font-weight:400;color:var(--text-dim)}
+.price-card .desc{font-size:0.85rem;color:var(--text-muted);margin-bottom:20px}
+.price-card ul{list-style:none;margin-bottom:24px}
+.price-card ul li{font-size:0.88rem;color:var(--text-muted);padding:6px 0;border-bottom:1px solid #1A1A1A;display:flex;align-items:center;gap:8px}
+.price-card ul li::before{content:'✓';color:var(--copper);font-weight:700;font-size:0.8rem}
+.cta-section{text-align:center}
+.cta-section h2{margin-bottom:16px}
+.cta-section .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+.cta-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.cta-contact{margin-top:48px;font-size:0.9rem;color:var(--text-dim)}
+.cta-contact a{color:var(--copper)}
+footer{padding:40px 0;border-top:1px solid #1A1A1A;text-align:center}
+footer p{font-size:0.8rem;color:var(--text-dim)}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+<div class="container">
+<div class="logo">Web <span>Vanguard</span></div>
+<div class="topbar-label">Custom Proposal</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow">Prepared for AKW Consultants</div>
+<h1>Your expertise is deep.<br>Your site should <em>show it faster.</em></h1>
+<p class="subtitle">We reviewed akwconsultants.com and found a site packed with knowledge but structured in a way that loses visitors before they understand what you do. Here's how we'd fix that.</p>
+</div>
+</section>
+
+<section class="pain-section">
+<div class="container">
+<h3>What We Noticed</h3>
+<h2>Three things holding your website back</h2>
+<div class="pain-grid">
+<div class="pain-card">
+<div class="number">01</div>
+<h4>Three scrolls to find the point</h4>
+<p>It takes three full scrolls before a visitor understands what AKW actually does. In a market where attention spans are measured in seconds, this means potential clients leave before they even see your value.</p>
+</div>
+<div class="pain-card">
+<div class="number">02</div>
+<h4>Copy-heavy, no breathing room</h4>
+<p>Dense paragraphs with no visual breaks or hierarchy. The expertise is there, but it's buried in walls of text. Good design creates space for your words to land — right now they're competing with each other.</p>
+</div>
+<div class="pain-card">
+<div class="number">03</div>
+<h4>No self-qualification path</h4>
+<p>There are no pricing signals, no service tiers, no way for a potential client to self-assess fit. This means every enquiry requires manual qualification — and many qualified leads never reach out at all.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="demo-section">
+<div class="container">
+<h3>What It Could Look Like</h3>
+<h2>A preview built for firms like yours</h2>
+<p style="color:var(--text-muted);max-width:600px;margin:0 auto 40px">We built this demo for a tax advisory firm in the UAE. Same market, same need for clarity — designed to communicate value in the first 5 seconds.</p>
+<div class="demo-browser">
+<div class="demo-browser-bar">
+<div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div>
+<div class="demo-url">meridian-tax-advisory.vercel.app</div>
+</div>
+<div class="demo-body">
+<p>Live interactive demo — click below to explore</p>
+<a href="https://meridian-tax-advisory.vercel.app" target="_blank" class="btn">View Live Demo →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="deliverables-section">
+<div class="container">
+<h3>What's Included</h3>
+<h2>Everything you need to launch</h2>
+<div class="del-grid">
+<div class="del-item">
+<div class="del-icon">◎</div>
+<div class="del-text"><h4>Custom Design</h4><p>Clean, structured layout that communicates AKW's value instantly</p></div>
+</div>
+<div class="del-item">
+<div class="del-icon">⚡</div>
+<div class="del-text"><h4>Mobile-First Build</h4><p>Responsive across all devices with fast load times</p></div>
+</div>
+<div class="del-item">
+<div class="del-icon">✦</div>
+<div class="del-text"><h4>SEO Foundation</h4><p>Technical SEO, meta tags, schema markup for local search</p></div>
+</div>
+<div class="del-item">
+<div class="del-icon">◈</div>
+<div class="del-text"><h4>Content Restructuring</h4><p>Distilling your expertise into scannable, high-impact sections</p></div>
+</div>
+<div class="del-item">
+<div class="del-icon">↗</div>
+<div class="del-text"><h4>Lead Qualification</h4><p>Service tiers, pricing signals, and smart intake forms</p></div>
+</div>
+<div class="del-item">
+<div class="del-icon">∞</div>
+<div class="del-text"><h4>90-Day Support</h4><p>Post-launch support, updates, and performance monitoring</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pricing-section">
+<div class="container">
+<h3>Investment</h3>
+<h2>Choose your starting point</h2>
+<div class="pricing-grid">
+<div class="price-card">
+<h4>Launch</h4>
+<div class="price">AED 3,000</div>
+<p class="desc">A clear, focused foundation</p>
+<ul>
+<li>Up to 5 pages</li>
+<li>Custom responsive design</li>
+<li>Basic SEO setup</li>
+<li>Contact form + WhatsApp</li>
+<li>30-day support</li>
+</ul>
+<a href="https://wa.me/971585324519?text=Hi%20Web%20Vanguard%2C%20I%27m%20interested%20in%20the%20Launch%20plan%20for%20AKW%20Consultants." class="btn btn-outline" style="width:100%;text-align:center">Get Started</a>
+</div>
+<div class="price-card featured">
+<div class="badge">Recommended</div>
+<h4>Growth</h4>
+<div class="price">AED 4,500</div>
+<p class="desc">Built to convert visitors who self-qualify</p>
+<ul>
+<li>Up to 10 pages</li>
+<li>Advanced animations</li>
+<li>Full SEO + blog setup</li>
+<li>Service tier pages</li>
+<li>Booking integration</li>
+<li>60-day support</li>
+</ul>
+<a href="https://wa.me/971585324519?text=Hi%20Web%20Vanguard%2C%20I%27m%20interested%20in%20the%20Growth%20plan%20for%20AKW%20Consultants." class="btn" style="width:100%;text-align:center">Get Started</a>
+</div>
+<div class="price-card">
+<h4>Premium</h4>
+<div class="price">AED 8,000<span>+</span></div>
+<p class="desc">Full digital presence overhaul</p>
+<ul>
+<li>Unlimited pages</li>
+<li>Custom illustrations</li>
+<li>Multi-language support</li>
+<li>CRM integration</li>
+<li>Analytics dashboard</li>
+<li>90-day support</li>
+</ul>
+<a href="https://wa.me/971585324519?text=Hi%20Web%20Vanguard%2C%20I%27m%20interested%20in%20the%20Premium%20plan%20for%20AKW%20Consultants." class="btn btn-outline" style="width:100%;text-align:center">Get Started</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta-section">
+<div class="container">
+<h3>Next Step</h3>
+<h2>Ready to make AKW's website work as hard as your team?</h2>
+<p class="subtitle">Let's have a quick conversation about your goals. No pressure, no jargon — just a clear path forward.</p>
+<div class="cta-buttons">
+<a href="https://wa.me/971585324519?text=Hi%20Web%20Vanguard%2C%20I%27d%20like%20to%20discuss%20a%20new%20website%20for%20AKW%20Consultants." class="btn">WhatsApp Us →</a>
+<a href="mailto:hello@webvanguard.co?subject=AKW%20Consultants%20Website%20Proposal" class="btn btn-outline">Email Us</a>
+</div>
+<p class="cta-contact">Or reach us directly: <a href="https://wa.me/971585324519">+971 58 532 4519</a> · <a href="mailto:hello@webvanguard.co">hello@webvanguard.co</a></p>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>© 2026 Web Vanguard · AI-Powered Web Design · Dubai, UAE</p>
+</div>
+</footer>
+
+</body>
+</html>
